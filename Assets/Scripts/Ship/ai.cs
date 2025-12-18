@@ -1,31 +1,63 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.AI;
 
 public class ai : MonoBehaviour
 {
-    // Start is called before the first frame update
-    public Transform target;
-    public Transform Boat;
+    [Header("Auto Assigned")]
+    [HideInInspector] public Transform target;
+    public WaterBoat boat;
+
     private NavMeshAgent agent;
-    private WaterBoat boat;
-    void Start()
+
+    void Awake()
     {
+        // 1️⃣ 自动找 NavMeshAgent
         agent = GetComponent<NavMeshAgent>();
-        agent.SetDestination(target.position);
-        agent.isStopped = false;
-        boat = Boat.GetComponent<WaterBoat>();
+
+        boat = transform.parent.GetComponentInChildren<WaterBoat>();
+
+
+        // 3️⃣ 自动找玩家 / 目标
+        if (target == null)
+        {
+            GameObject castle = GameObject.FindGameObjectWithTag("Castle");
+            if (castle != null)
+                target = castle.transform;
+        }
     }
     
-    // Update is called once per frame
+
+    public void SetTarget(Transform t)
+    {
+        target = t;
+    }
+
+    void Start()
+    {
+        if (target != null)
+            GetComponent<NavMeshAgent>().SetDestination(target.position);
+    }
+
     void Update()
     {
+        if (boat == null) return;
+        if (target == null || agent == null)
+            return;
+
+        if (!agent.isOnNavMesh)
+            return;
+
+        if (!agent.hasPath)
+            agent.SetDestination(target.position);
+
         float y = Waves.instance.GetHeight(transform.position) + 3.5f;
-        float x = transform.position.x;
-        float z = transform.position.z;
-        Vector3 position = new Vector3(x, y, z);
+        Vector3 position = new Vector3(transform.position.x, y, transform.position.z);
+
         boat.setposition(position);
-        boat.transform.rotation = Quaternion.RotateTowards(boat.transform.rotation, transform.rotation, 90 * Time.deltaTime);
+        boat.transform.rotation = Quaternion.RotateTowards(
+            boat.transform.rotation,
+            transform.rotation,
+            90f * Time.deltaTime
+        );
     }
 }

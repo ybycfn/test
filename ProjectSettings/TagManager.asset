@@ -7,6 +7,8 @@ TagManager:
   - Collide
   - CinemachineTarget
   - Scene
+  - Enemy
+  - Castle
   layers:
   - Default
   - TransparentFX
