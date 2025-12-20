@@ -80,6 +80,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 0}
   boat: {fileID: 0}
+  canMove: 1
 --- !u!195 &2310081666844059569
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -166,11 +167,43 @@ PrefabInstance:
       propertyPath: m_Name
       value: Boat
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 9169053125925475067, guid: e1177c0ca4548904282b041458e5eb9a, type: 3}
+      propertyPath: m_Materials.Array.data[1]
+      value: 
+      objectReference: {fileID: 2100000, guid: f62e812d12aa49e47b82bf3a37c372a6, type: 2}
+    - target: {fileID: 9169053125925475067, guid: e1177c0ca4548904282b041458e5eb9a, type: 3}
+      propertyPath: m_Materials.Array.data[2]
+      value: 
+      objectReference: {fileID: 2100000, guid: 1cc56ebaea019ba4abad9bb970f27d90, type: 2}
+    m_RemovedComponents:
+    - {fileID: 2198215457373349880, guid: e1177c0ca4548904282b041458e5eb9a, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368514269249983723, guid: e1177c0ca4548904282b041458e5eb9a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4669185194534467272}
   m_SourcePrefab: {fileID: 100100000, guid: e1177c0ca4548904282b041458e5eb9a, type: 3}
+--- !u!1 &4264428684038452011 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368514269249983723, guid: e1177c0ca4548904282b041458e5eb9a, type: 3}
+  m_PrefabInstance: {fileID: 5696108124423317440}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4669185194534467272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4264428684038452011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 049b142dcc126bb4ca4e343902da8e1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 20
+  velocity: 10
+  canMove: 1
 --- !u!4 &8529303995000092604 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4130514321039626364, guid: e1177c0ca4548904282b041458e5eb9a, type: 3}

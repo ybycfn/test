@@ -12,6 +12,27 @@ public class GestureController : MonoBehaviour
     [Header("LeapserviceProvider")]
     public LeapServiceProvider LeapServiceProvider;
 
+
+    //键盘输入测试
+    public void callofmagic()
+    {
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            SpellManager.CallSpell(1);
+        }
+
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            SpellManager.CallSpell(2);
+        }
+        if (Input.GetKeyDown(KeyCode.T))
+        {
+            SpellManager.CallSpell(3);
+        }
+        
+    }
+
+
     //手势识别逻辑
     enum HandState { Idle, Opened }
 
@@ -20,6 +41,8 @@ public class GestureController : MonoBehaviour
    
     private void Update()
     {
+        //键盘测试
+        callofmagic();
         Frame frame = LeapServiceProvider.CurrentFrame;
         //左手
         Hand left = frame.GetHand(Chirality.Left);

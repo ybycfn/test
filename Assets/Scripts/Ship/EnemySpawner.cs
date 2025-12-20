@@ -8,17 +8,14 @@ public class EnemySpawner : MonoBehaviour
 
     public float interval = 3f;
     float timer;
-   
+
     void Update()
     {
-        
         timer += Time.deltaTime;
-        
-        
-        if (timer >= interval&&EnemyManager.Instance.CanSpawn())
+
+        if (timer >= interval && EnemyManager.Instance.CanSpawn())
         {
             SpawnEnemy();
-          
             timer = 0f;
         }
     }
@@ -41,5 +38,4 @@ public class EnemySpawner : MonoBehaviour
             EnemyManager.Instance.OnEnemySpawned();
         }
     }
-
 }

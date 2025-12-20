@@ -269,8 +269,8 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 05c7197b9ae13794b80b8c01a0ed93ad, type: 2}
-  - {fileID: -8016738806187583775, guid: 3b3e5eb9ef5bece498d9137482cc4965, type: 3}
-  - {fileID: 3962122020727758820, guid: 3b3e5eb9ef5bece498d9137482cc4965, type: 3}
+  - {fileID: 2100000, guid: f62e812d12aa49e47b82bf3a37c372a6, type: 2}
+  - {fileID: 2100000, guid: 19f30ba0cc04af44ba2b498acb981acf, type: 2}
   - {fileID: 2100000, guid: 19bb134dc604ce84391339435adebd13, type: 2}
   - {fileID: 2100000, guid: 29852d5c1b9149644b37193352393e30, type: 2}
   m_StaticBatchInfo:
@@ -468,6 +468,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   health: 100
   velocity: 0
+  canMove: 1
 --- !u!54 &8735426486152413104
 Rigidbody:
   m_ObjectHideFlags: 0

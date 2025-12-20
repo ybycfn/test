@@ -6,6 +6,7 @@ public class Ship : MonoBehaviour
     private static int maxHealth = 100;
     public int health;
     public float velocity;
+    public bool canMove = true;
 
     public static int ShipCount = 0;
     public int MaxHealth => maxHealth;
